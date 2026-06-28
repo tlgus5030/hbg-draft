@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBG DRAFT - 통합 드래프트 메이커</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6e0f6f9d6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header>
+    <div class="logo">
+        ⚔️
+    </div>
+
+    <h1>HBG DRAFT</h1>
+
+    <p>모든 내전을 한곳에서</p>
+    <span>통합 드래프트 메이커</span>
+</header>
+
+<main class="cards">
+
+    <div class="card lol">
+        <div class="tag">LOL</div>
+
+        <div class="icon">
+            <i class="fa-solid fa-shield"></i>
+        </div>
+
+        <h2>롤 내전</h2>
+
+        <p>League of Legends</p>
+
+        <button onclick="openSite('lol')">
+            입장하기 →
+        </button>
+    </div>
+
+    <div class="card balance">
+        <div class="tag">BALANCED</div>
+
+        <div class="icon">
+            <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+
+        <h2>맞밸 내전</h2>
+
+        <p>자동 밸런스 드래프트</p>
+
+        <button onclick="openSite('match')">
+            입장하기 →
+        </button>
+    </div>
+
+    <div class="card auction">
+        <div class="tag">AUCTION</div>
+
+        <div class="icon">
+            <i class="fa-solid fa-gavel"></i>
+        </div>
+
+        <h2>경매 내전</h2>
+
+        <p>경매 드래프트 시스템</p>
+
+        <button onclick="openSite('auction')">
+            입장하기 →
+        </button>
+    </div>
+
+    <div class="card mini">
+        <div class="tag">MINI GAME</div>
+
+        <div class="icon">
+            🎲
+        </div>
+
+        <h2>미니 게임</h2>
+
+        <p>룰렛 · 추첨 · 랜덤 뽑기</p>
+
+        <button onclick="openMiniGame()">
+            실행하기 →
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 HBG DRAFT
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
