@@ -53,10 +53,12 @@ header span{
 
 .cards{
     width:90%;
-    max-width:1400px;
+    max-width:1200px;
     margin:auto;
+
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    grid-template-columns:repeat(2,1fr);
+
     gap:24px;
     padding-bottom:80px;
 }
@@ -67,6 +69,7 @@ header span{
     border:1px solid rgba(255,255,255,.08);
     border-radius:24px;
     padding:28px;
+    height:320px;
     transition:.3s;
 }
 
@@ -85,6 +88,18 @@ header span{
     font-size:72px;
     text-align:center;
     margin:30px 0;
+}
+
+.icon img{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 15px rgba(90,168,255,.35));
+    transition:.3s;
+}
+
+.card:hover .icon img{
+    transform:scale(1.08);
 }
 
 .card h2{
@@ -137,6 +152,10 @@ footer{
 }
 
 @media(max-width:768px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
 
     h1{
         font-size:42px;
