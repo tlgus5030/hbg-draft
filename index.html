@@ -4,102 +4,146 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HBG DRAFT - 통합 드래프트 메이커</title>
-
     <link rel="stylesheet" href="style.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script src="https://kit.fontawesome.com/6e0f6f9d6f.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
 <div class="bg-glow"></div>
 
 <header>
-    <div class="logo">
-        ⚔️
-    </div>
-
+    <div class="logo">⚔️</div>
     <h1>HBG DRAFT</h1>
-
     <p>모든 내전을 한곳에서!!</p>
     <span>- 통합 드래프트 메이커 -</span>
 </header>
 
 <main class="cards">
-
     <div class="card lol">
-        <div class="tag">LOL</div>
-
-        <div class="icon">
-            <i class="images/lol.png" alt="롤 내전">
-        </div>
-
+        <div class="tag">🏆 LOL</div>
+        <div class="icon"><img src="images/lol.png" alt="롤 내전"></div>
         <h2>롤 내전</h2>
-
-        <p>League of Legends</p>
-
-        <button onclick="openSite('lol')">
-            입장하기 →
-        </button>
+        <p>롤 드래프트 시스템</p>
+        <button onclick="openSite('lol')">입장하기 →</button>
     </div>
 
     <div class="card balance">
-        <div class="tag">BALANCED</div>
-
-        <div class="logo">
-            <i class="images/balance.png" alt="맞밸 내전">
-        </div>
-
+        <div class="tag">⚖ BALANCED</div>
+        <div class="icon"><img src="images/balance.png" alt="맞밸 내전"></div>
         <h2>맞밸 내전</h2>
-
-        <p>자동 밸런스 드래프트</p>
-
-        <button onclick="openSite('match')">
-            입장하기 →
-        </button>
+        <p>밸런스 드래프트 시스템</p>
+        <button onclick="openSite('match')">입장하기 →</button>
     </div>
 
     <div class="card auction">
-        <div class="tag">AUCTION</div>
-
-        <div class="icon">
-            <i class="images/auction.png" alt="경매 내전">
-        </div>
-
+        <div class="tag">🔨 AUCTION</div>
+        <div class="icon"><img src="images/auction.png" alt="경매 내전"></div>
         <h2>경매 내전</h2>
-
         <p>경매 드래프트 시스템</p>
-
-        <button onclick="openSite('auction')">
-            입장하기 →
-        </button>
+        <button onclick="openSite('auction')">입장하기 →</button>
     </div>
 
     <div class="card mini">
-        <div class="tag">MINI GAME</div>
+        <div class="tag">🎮 MINI GAME</div>
+        <div class="icon">🎲</div>
+        <h2>미니 게임</h2>
+        <p>내전에 도움 되는 게임들</p>
+        <button onclick="openMiniGame()">실행하기 →</button>
+    </div>
+</main>
 
-        <div class="icon">
-            🎲
+<!-- 💡 독립된 팝업 레이어 배치 -->
+<div id="miniGameModal" class="modal">
+    <div class="modal-content">
+        <!-- 미니게임 선택 메뉴 -->
+        <div id="miniMenu">
+            <div class="modal-header">
+                <h2>🎮 미니 게임</h2>
+                <button class="close-btn" onclick="closeMiniGame()">✕</button>
+            </div>
+            <div class="mini-grid">
+                <div class="mini-card" onclick="showLadderPage()">
+                    <div class="mini-icon">🪜</div>
+                    <div>사다리</div>
+                </div>
+                <div class="mini-card disabled">
+                    <div class="mini-icon">🚧</div>
+                    <div>제작 중</div>
+                </div>
+                <div class="mini-card disabled">
+                    <div class="mini-icon">🚧</div>
+                    <div>제작 중</div>
+                </div>
+            </div>
         </div>
 
-        <h2>미니 게임</h2>
+        <!-- 사다리타기 상세 화면 -->
+        <div id="ladderPage" style="display:none;">
+            <div class="modal-header">
+                <button class="back-btn" onclick="showMiniMenu()">← 뒤로</button>
+                <h2>🪜 사다리타기</h2>
+                <button class="close-btn" onclick="closeMiniGame()">✕</button>
+            </div>
 
-        <p>룰렛 · 추첨 · 랜덤 뽑기</p>
+            <div class="ladder-top">
+                <div class="control-group">
+                    <label>인원수</label>
+                    <select id="playerCount" onchange="generateInputs()">
+                        <option value="2" selected>2명</option>
+                        <option value="3">3명</option>
+                        <option value="4">4명</option>
+                        <option value="5">5명</option>
+                        <option value="6">6명</option>
+                        <option value="7">7명</option>
+                        <option value="8">8명</option>
+                        <option value="9">9명</option>
+                        <option value="10">10명</option>
+                        <option value="11">11명</option>
+                        <option value="12">12명</option>
+                        <option value="13">13명</option>
+                        <option value="14">14명</option>
+                        <option value="15">15명</option>
+                        <option value="16">16명</option>
+                        <option value="17">17명</option>
+                        <option value="18">18명</option>
+                        <option value="19">19명</option>
+                        <option value="20">20명</option>
+                    </select>
+                </div>
+                <div class="fast-input-box">
+                    <input type="text" id="bulkPlayerInput" placeholder="참가자 한 번에 넣기 (쉼표나 공백 구분)" oninput="handleBulkInput('player')">
+                    <input type="text" id="bulkResultInput" placeholder="결과 한 번에 넣기 (쉼표나 공백 구분)" oninput="handleBulkInput('result')">
+                </div>
+            </div>
 
-        <button onclick="openMiniGame()">
-            실행하기 →
-        </button>
+            <div class="ladder-input-wrap">
+                <div class="ladder-column">
+                    <h3>참가자 명단</h3>
+                    <div id="playerInputs"></div>
+                </div>
+                <div class="ladder-column">
+                    <h3>결과 항목</h3>
+                    <div id="resultInputs"></div>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="createLadder()">🎲 사다리 생성 및 시작</button>
+
+            <div class="ladder-board">
+                <p class="ladder-tip">💡 참가자 이름을 클릭하면 사다리를 타고 내려가는 애니메이션이 시작됩니다!</p>
+                <svg id="ladderSvg"></svg>
+            </div>
+
+            <div id="ladderResult" class="ladder-result"></div>
+        </div>
     </div>
-
-</main>
+</div>
 
 <footer>
     © 2026 HBG DRAFT
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
