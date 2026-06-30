@@ -10,11 +10,23 @@ function closeMiniGame(){ document.getElementById("miniGameModal").style.display
 function showMiniMenu(){
     document.getElementById("miniMenu").style.display = "block";
     document.getElementById("ladderPage").style.display = "none";
+
+    const pinball = document.getElementById("pinballPage");
+    if(pinball){
+        pinball.style.display = "none";
+    }
+
 }
 function showLadderPage(){
     document.getElementById("miniMenu").style.display = "none";
     document.getElementById("ladderPage").style.display = "block";
     generateInputs();
+}
+
+function showPinballPage(){
+    document.getElementById("miniMenu").style.display = "none";
+    document.getElementById("ladderPage").style.display = "none";
+    document.getElementById("pinballPage").style.display = "block";
 }
 
 // 글로벌 상태 저장 변수들
@@ -254,3 +266,10 @@ function copyResultText() {
 window.onload = () => {
     if(document.getElementById("playerCount")){ generateInputs(); }
 };
+
+function openPinball() {
+    window.open(
+        "https://lazygyu.github.io/roulette/",
+        "_blank"
+    );
+}
