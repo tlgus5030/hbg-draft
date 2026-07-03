@@ -1,7 +1,7 @@
 const links = {
     lol: "https://hambugi-lol.netlify.app/",
     match: "https://hambugi-match.netlify.app/",
-    auction: "https://hambugi-auction.netlify.app/"
+    auction: "https://hbg-auction.netlify.app/"
 };
 
 function openSite(type){ window.location.href = links[type]; }
